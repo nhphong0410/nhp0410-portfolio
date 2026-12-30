@@ -1,6 +1,9 @@
 import { skillGroups } from '@/data/skills';
+// import { getSkillGroups } from '@/lib/queries';
 
 export default function SkillsPage() {
+  // const groups = await getSkillGroups();
+
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-10 md:px-14 md:py-16">
       <h1 className="text-3xl font-extrabold md:text-5xl">Kỹ năng</h1>

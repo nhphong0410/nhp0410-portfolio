@@ -1,6 +1,9 @@
 import { experiences } from '@/data/experiences';
+// import { getExperiences } from '@/lib/queries';
 
 export default function ExperiencePage() {
+  // const experiences = await getExperiences();
+
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-10 md:px-14 md:py-16">
       <h1 className="text-3xl font-extrabold md:text-5xl">
