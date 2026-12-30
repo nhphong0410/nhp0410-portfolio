@@ -1,0 +1,209 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Nội dung portfolio ----------
+
+model Profile {
+  id         Int      @id @default(1)
+  fullNameVi String   @map("full_name_vi") @db.VarChar(100)
+  fullNameEn String   @map("full_name_en") @db.VarChar(100)
+  titleVi    String   @map("title_vi") @db.VarChar(150)
+  titleEn    String   @map("title_en") @db.VarChar(150)
+  introVi    String?  @map("intro_vi") @db.Text
+  introEn    String?  @map("intro_en") @db.Text
+  email      String?  @db.VarChar(255)
+  phone      String?  @db.VarChar(30)
+  location   String?  @db.VarChar(150)
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("profile")
+}
+
+model Stat {
+  id        Int     @id @default(autoincrement())
+  valueVi   String  @map("value_vi") @db.VarChar(20)
+  valueEn   String  @map("value_en") @db.VarChar(20)
+  labelVi   String? @map("label_vi") @db.VarChar(150)
+  labelEn   String? @map("label_en") @db.VarChar(150)
+  sortOrder Int     @default(0) @map("sort_order")
+
+  @@map("stats")
+}
+
+model Experience {
+  id         Int       @id @default(autoincrement())
+  companyVi  String?   @map("company_vi") @db.VarChar(150)
+  companyEn  String?   @map("company_en") @db.VarChar(150)
+  locationVi String?   @map("location_vi") @db.VarChar(150)
+  locationEn String?   @map("location_en") @db.VarChar(150)
+  positionVi String    @map("position_vi") @db.VarChar(150)
+  positionEn String    @map("position_en") @db.VarChar(150)
+  startDate  DateTime  @map("start_date") @db.Date
+  endDate    DateTime? @map("end_date") @db.Date
+  sortOrder  Int       @default(0) @map("sort_order")
+  bullets    ExperienceBullet[]
+
+  @@map("experiences")
+}
+
+model ExperienceBullet {
+  id           Int        @id @default(autoincrement())
+  experienceId Int        @map("experience_id")
+  textVi       String     @map("text_vi") @db.Text
+  textEn       String     @map("text_en") @db.Text
+  sortOrder    Int        @default(0) @map("sort_order")
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+
+  @@index([experienceId])
+  @@map("experience_bullets")
+}
+
+model SkillGroup {
+  id        Int     @id @default(autoincrement())
+  nameVi    String  @map("name_vi") @db.VarChar(100)
+  nameEn    String  @map("name_en") @db.VarChar(100)
+  sortOrder Int     @default(0) @map("sort_order")
+  skills    Skill[]
+
+  @@map("skill_groups")
+}
+
+model Skill {
+  id        Int        @id @default(autoincrement())
+  groupId   Int        @map("group_id")
+  tagId     Int?       @map("tag_id")
+  nameVi    String     @map("name_vi") @db.VarChar(100)
+  nameEn    String     @map("name_en") @db.VarChar(100)
+  sortOrder Int        @default(0) @map("sort_order")
+  group     SkillGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  tag       Tag?       @relation(fields: [tagId], references: [id], onDelete: SetNull)
+
+  @@index([groupId])
+  @@map("skills")
+}
+
+model Project {
+  id            Int             @id @default(autoincrement())
+  nameVi        String          @map("name_vi") @db.VarChar(150)
+  nameEn        String          @map("name_en") @db.VarChar(150)
+  companyVi     String?         @map("company_vi") @db.VarChar(150)
+  companyEn     String?         @map("company_en") @db.VarChar(150)
+  roleVi        String          @map("role_vi") @db.VarChar(150)
+  roleEn        String          @map("role_en") @db.VarChar(150)
+  descriptionVi String?         @map("description_vi") @db.Text
+  descriptionEn String?         @map("description_en") @db.Text
+  sortOrder     Int             @default(0) @map("sort_order")
+  bullets       ProjectBullet[]
+  tags          ProjectTag[]
+
+  @@map("projects")
+}
+
+model ProjectBullet {
+  id        Int     @id @default(autoincrement())
+  projectId Int     @map("project_id")
+  textVi    String  @map("text_vi") @db.Text
+  textEn    String  @map("text_en") @db.Text
+  sortOrder Int     @default(0) @map("sort_order")
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_bullets")
+}
+
+// ---------- Tag và icon ----------
+
+model Tag {
+  id       Int          @id @default(autoincrement())
+  slug     String       @unique @db.VarChar(50)
+  name     String       @db.VarChar(100)
+  iconKey  String?      @map("icon_key") @db.VarChar(50)
+  iconUrl  String?      @map("icon_url") @db.Text
+  skills   Skill[]
+  projects ProjectTag[]
+
+  @@map("tags")
+}
+
+model ProjectTag {
+  projectId Int @map("project_id")
+  tagId     Int @map("tag_id")
+  sortOrder Int @default(0) @map("sort_order")
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, tagId])
+  @@map("project_tags")
+}
+
+// ---------- Better Auth (plugin username) ----------
+// Đối chiếu với output generate của Better Auth trước khi migrate.
+
+model User {
+  id              String    @id
+  name            String
+  email           String    @unique
+  emailVerified   Boolean   @default(false) @map("email_verified")
+  image           String?
+  username        String?   @unique
+  displayUsername String?   @map("display_username")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  sessions        Session[]
+  accounts        Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime @map("expires_at")
+  token     String   @unique
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  userId                String    @map("user_id")
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([identifier])
+  @@map("verification")
+}
