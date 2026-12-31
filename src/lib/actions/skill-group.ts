@@ -1,7 +1,7 @@
 'use server';
 
-import { prisma } from '@/lib/prisma';
-import { requireAdmin } from '@/lib/admin';
+import { prisma } from '@/lib/db/prisma';
+import { requireAdmin } from '@/lib/auth/admin';
 import { skillGroupSchema } from '@/lib/schemas/skill-group';
 import {
   parseAdminForm,

@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/lib/db/prisma';
 
 async function main() {
   // Xóa dữ liệu cũ, theo thứ tự từ bảng con tới bảng cha

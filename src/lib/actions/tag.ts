@@ -1,7 +1,7 @@
 'use server';
 
-import { prisma } from '@/lib/prisma';
-import { requireAdmin } from '@/lib/admin';
+import { prisma } from '@/lib/db/prisma';
+import { requireAdmin } from '@/lib/auth/admin';
 import { tagCreateSchema, tagUpdateSchema } from '@/lib/schemas/tag';
 import { readSafeSvg } from '@/lib/svg';
 import { put, del } from '@vercel/blob';

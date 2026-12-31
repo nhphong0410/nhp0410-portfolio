@@ -1,6 +1,6 @@
 'use server';
 
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/lib/db/prisma';
 import { orNull } from '@/lib/utils';
 import { profileSchema } from '@/lib/schemas/profile';
 import { parseAdminForm, invalidatePortfolio } from './_shared';

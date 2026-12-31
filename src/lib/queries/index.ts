@@ -1,6 +1,6 @@
 import 'server-only';
 import { cacheTag, cacheLife } from 'next/cache';
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/lib/db/prisma';
 import { PORTFOLIO_CACHE_TAG, PORTFOLIO_CACHE_LIFE } from '@/constants/cache';
 
 export async function getProfile() {

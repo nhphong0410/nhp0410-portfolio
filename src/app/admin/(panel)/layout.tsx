@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { getAdminSession } from '@/lib/admin';
+import { getAdminSession } from '@/lib/auth/admin';
 
 async function AdminGate({ children }: { children: React.ReactNode }) {
   const session = await getAdminSession();

@@ -1,7 +1,7 @@
 import 'server-only';
 import type { z } from 'zod';
 import { revalidateTag } from 'next/cache';
-import { requireAdmin } from '@/lib/admin';
+import { requireAdmin } from '@/lib/auth/admin';
 import { PORTFOLIO_CACHE_TAG } from '@/constants/cache';
 
 export async function parseAdminForm<S extends z.ZodType>(

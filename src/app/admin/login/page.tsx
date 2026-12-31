@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { signIn, useSession } from '@/lib/auth-client';
+import { signIn, useSession } from '@/lib/auth/client';
 
 export default function LoginPage() {
   const { isPending } = useSession();

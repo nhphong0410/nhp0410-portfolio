@@ -1,7 +1,7 @@
 import 'server-only';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { auth } from '@/lib/auth';
+import { auth } from '@/lib/auth/server';
 import { ADMIN_ROUTES } from '@/constants/route';
 
 const adminUsername = process.env.ADMIN_USERNAME?.trim().toLowerCase();

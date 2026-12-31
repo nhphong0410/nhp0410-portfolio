@@ -1,7 +1,7 @@
 'use server';
 
-import { prisma } from '@/lib/prisma';
-import { requireAdmin } from '@/lib/admin';
+import { prisma } from '@/lib/db/prisma';
+import { requireAdmin } from '@/lib/auth/admin';
 import { statSchema } from '@/lib/schemas/stat';
 import { orNull } from '@/lib/utils';
 import {
