@@ -1,20 +1,25 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-
-const KEY = 'portfolio-palette';
-const DEFAULT = { primary: '#00f0ff', secondary: '#ff2bd6' };
+import {
+  PALETTE_STORAGE_KEY,
+  DEFAULT_PALETTE,
+} from '@/constants/palette';
 
 export function PalettePicker() {
   const [open, setOpen] = useState(false);
-  const [palette, setPalette] = useState(DEFAULT);
+  const [palette, setPalette] = useState(DEFAULT_PALETTE);
 
   // Đọc màu đã lưu sau khi mount, tránh lệch giữa server và client
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-      if (saved) setPalette(saved);
-    } catch {}
+    queueMicrotask(() => {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem(PALETTE_STORAGE_KEY) ?? 'null',
+        );
+        if (saved) setPalette(saved);
+      } catch {}
+    });
   }, []);
 
   // Áp dụng màu vào biến CSS trên <html>
@@ -27,7 +32,7 @@ export function PalettePicker() {
   function update(next: typeof palette) {
     setPalette(next);
     try {
-      localStorage.setItem(KEY, JSON.stringify(next));
+      localStorage.setItem(PALETTE_STORAGE_KEY, JSON.stringify(next));
     } catch {}
   }
 

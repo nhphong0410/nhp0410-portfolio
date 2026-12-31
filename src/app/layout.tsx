@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { Header } from '@/components/common/header';
 import { Geist } from 'next/font/google';
 import { cn } from '@/lib/utils';
 
@@ -20,7 +19,6 @@ export default async function RootLayout({
   return (
     <html lang="vi" className={cn('font-sans', geist.variable)}>
       <body className="bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
-        <Header />
         {children}
       </body>
     </html>

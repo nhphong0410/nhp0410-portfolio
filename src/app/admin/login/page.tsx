@@ -1,29 +1,29 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { authClient } from '@/lib/auth-client';
+import { signIn, useSession } from '@/lib/auth-client';
 
 export default function LoginPage() {
-  const router = useRouter();
+  const { isPending } = useSession();
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
     setError(null);
 
-    const { error } = await authClient.signIn.username({ username, password });
+    const { error } = await signIn.username({
+      username,
+      password,
+      callbackURL: '/admin',
+    });
 
-    setLoading(false);
     if (error) {
       setError('Sai tên đăng nhập hoặc mật khẩu');
       return;
     }
-    router.push('/admin');
   }
 
   return (
@@ -54,10 +54,10 @@ export default function LoginPage() {
         )}
         <button
           type="submit"
-          disabled={loading}
+          disabled={isPending}
           className="rounded-lg bg-cyan-400 p-3 font-bold text-neutral-950"
         >
-          {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
+          {isPending ? 'Đang đăng nhập...' : 'Đăng nhập'}
         </button>
       </form>
     </main>

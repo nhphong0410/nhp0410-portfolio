@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { getProfile } from '@/lib/queries';
+import { PUBLIC_ROUTES } from '@/constants/route';
 
 const links = [
-  { href: '/', label: 'Giới thiệu' },
-  { href: '/experiences', label: 'Kinh nghiệm' },
-  { href: '/skills', label: 'Kỹ năng' },
-  { href: '/projects', label: 'Dự án' },
+  { href: PUBLIC_ROUTES.HOME, label: 'Giới thiệu' },
+  { href: PUBLIC_ROUTES.EXPERIENCES, label: 'Kinh nghiệm' },
+  { href: PUBLIC_ROUTES.PROJECTS, label: 'Dự án' },
+  { href: PUBLIC_ROUTES.SKILLS, label: 'Kỹ năng' },
 ];
 
 export async function Header() {
